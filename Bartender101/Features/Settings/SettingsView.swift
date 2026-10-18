@@ -29,6 +29,11 @@ struct SettingsView: View {
 
     private let timerOptions = [3, 5, 8]
 
+    /// The pages served from `/docs` via GitHub Pages. The privacy policy is
+    /// also the URL in App Store Connect — the two have to agree.
+    static let privacyPolicyURL = URL(string: "https://sidebyrner.github.io/bartender-101/privacy.html")!
+    static let supportURL = URL(string: "https://sidebyrner.github.io/bartender-101/support.html")!
+
     var body: some View {
         Form {
             ProSettingsSection()
@@ -42,12 +47,7 @@ struct SettingsView: View {
             }
 
             Section {
-                Picker("Units", selection: $unitRaw) {
-                    ForEach(MeasurementUnit.allCases) { unit in
-                        Text(unit == .oz ? "Ounces" : "Milliliters").tag(unit.rawValue)
-                    }
-                }
-                .pickerStyle(.segmented)
+                UnitPicker(unitRaw: $unitRaw)
             } header: {
                 Text("Measurements")
             } footer: {
@@ -117,7 +117,26 @@ struct SettingsView: View {
             } footer: {
                 Text("The deck's specs are classic and modern cocktails as commonly made, written up for this app; recipes as such aren't owned by anyone. Brand-name drinks (a Painkiller, a Dark 'n' Stormy) pour the brand they're named for. Your bar's spec always wins: make it your spec from any recipe page.")
             }
+
+            // App Review guideline 5.1.1(i) wants the privacy policy reachable
+            // from inside the app, not just from the store listing.
+            Section {
+                Link(destination: Self.privacyPolicyURL) {
+                    Label("Privacy Policy", systemImage: "hand.raised")
+                }
+                Link(destination: Self.supportURL) {
+                    Label("Support", systemImage: "questionmark.circle")
+                }
+            } footer: {
+                Text("House Pour collects nothing and sends nothing anywhere. Everything you make stays on this device.")
+            }
         }
+        // Hold the rows to a readable column on iPad, but let the grouped
+        // background run the full width — clamping it too leaves a seam down
+        // either side of the form.
+        .scrollContentBackground(.hidden)
+        .readableWidth()
+        .background(Color(.systemGroupedBackground).ignoresSafeArea())
         .navigationTitle("Settings")
         .confirmationDialog(
             "Reset all progress?",

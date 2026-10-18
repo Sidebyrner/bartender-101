@@ -87,6 +87,7 @@ struct BuildView: View {
         .sensoryFeedback(.success, trigger: celebrations)
         .sensoryFeedback(.impact(weight: .medium), trigger: moves)
         .sensoryFeedback(.selection, trigger: layoutRaw)
+        .readableWidth()
         .navigationTitle("Build")
         .sheet(item: $paywall) { reason in ProPaywallView(reason: reason) }
         .toolbar {
