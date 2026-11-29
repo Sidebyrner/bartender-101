@@ -6,23 +6,58 @@ import SwiftUI
 struct StudyHomeView: View {
     @EnvironmentObject private var library: DrinkLibrary
     @EnvironmentObject private var reviewStore: ReviewStore
+    @EnvironmentObject private var pro: ProStore
+    @State private var paywall: PaywallReason?
+
+    /// What the drills draw from: everything with Study Pro, the starters without.
+    private var deck: [Drink] { StudyAccess.drillDrinks(from: library.drinks, isPro: pro.isPro) }
+
+    private var lockedCount: Int { StudyAccess.lockedDrillCount(in: library.drinks, isPro: pro.isPro) }
 
     private var dueCount: Int {
-        reviewStore.dueDrinks(from: library.drinks).count
+        reviewStore.dueDrinks(from: deck).count
     }
 
     private var startedCount: Int {
-        library.drinks.filter { reviewStore.states[$0.id] != nil }.count
+        deck.filter { reviewStore.states[$0.id] != nil }.count
     }
 
     private var coverage: Double {
-        library.drinks.isEmpty ? 0 : Double(startedCount) / Double(library.drinks.count)
+        deck.isEmpty ? 0 : Double(startedCount) / Double(deck.count)
     }
 
     var body: some View {
         ScrollView {
             VStack(spacing: 24) {
                 heroCard
+
+                if lockedCount > 0 {
+                    Button {
+                        paywall = .drills
+                    } label: {
+                        HStack(spacing: 12) {
+                            Image(systemName: "lock.open.fill")
+                                .foregroundStyle(Color.accentColor)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Drilling the \(deck.count) starter classics")
+                                    .font(.subheadline.weight(.semibold))
+                                    .foregroundStyle(.primary)
+                                Text("Study Pro adds \(lockedCount) more, including your house drinks and your bar's specs.")
+                                    .font(.footnote)
+                                    .foregroundStyle(.secondary)
+                                    .multilineTextAlignment(.leading)
+                            }
+                            Spacer(minLength: 0)
+                            Image(systemName: "chevron.right")
+                                .font(.footnote.weight(.semibold))
+                                .foregroundStyle(.tertiary)
+                        }
+                        .padding(16)
+                        .cardSurface(cornerRadius: 18, elevated: false)
+                    }
+                    .buttonStyle(.pressable(scale: 0.98))
+                    .padding(.horizontal)
+                }
 
                 VStack(spacing: 12) {
                     NavigationLink {
@@ -70,6 +105,7 @@ struct StudyHomeView: View {
         }
         .background(Color(.systemGroupedBackground))
         .navigationTitle("Study")
+        .sheet(item: $paywall) { reason in ProPaywallView(reason: reason) }
     }
 
     private var heroCard: some View {
@@ -87,7 +123,7 @@ struct StudyHomeView: View {
             .frame(width: 104, height: 104)
 
             VStack(alignment: .leading, spacing: 12) {
-                stat(value: startedCount, label: "of \(library.drinks.count) drinks started")
+                stat(value: startedCount, label: "of \(deck.count) drinks started")
                 stat(value: dueCount, label: dueCount == 1 ? "card due now" : "cards due now")
             }
             Spacer(minLength: 0)

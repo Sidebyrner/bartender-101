@@ -79,7 +79,12 @@ struct DrinkBuilderView: View {
                 TextField("Drink name", text: $draft.name)
                     .font(.title3.weight(.semibold))
                     .textInputAutocapitalization(.words)
-                if let basedOn = draft.basedOnDrinkID.flatMap(library.drink(id:)) {
+                    .disabled(draft.isOverride)
+                if draft.isOverride {
+                    Label("Your bar's spec. It replaces the app's \(draft.name) everywhere while it's on the menu.", systemImage: "checkmark.seal")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                } else if let basedOn = draft.basedOnDrinkID.flatMap(library.drink(id:)) {
                     Label("Riff on the \(basedOn.name)", systemImage: "arrow.triangle.branch")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
@@ -210,7 +215,7 @@ struct DrinkBuilderView: View {
         }
         .onDisappear { undoTimeout?.cancel() }
         .scrollDismissesKeyboard(.interactively)
-        .navigationTitle(isNew ? "New Drink" : "Edit Drink")
+        .navigationTitle(draft.isOverride ? "Our Spec" : (isNew ? "New Drink" : "Edit Drink"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {

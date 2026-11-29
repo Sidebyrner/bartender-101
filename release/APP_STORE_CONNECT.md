@@ -1,4 +1,4 @@
-# House Pour — App Store Connect & TestFlight
+# Barkeep's Bible — App Store Connect & TestFlight
 
 Everything to paste into App Store Connect for the first TestFlight build,
 plus the click-by-click steps. Pages are served from `/docs` via GitHub Pages.
@@ -16,7 +16,7 @@ plus the click-by-click steps. Pages are served from `/docs` via GitHub Pages.
 | Field | Value |
 | --- | --- |
 | Platform | iOS |
-| Name | House Pour: Bartender's Book (fallback: House Pour: Bar Specs) |
+| Name | Barkeep's Bible: Bar Specs (fallback: Barkeep's Bible: Learn Specs). Not "House Pour": another seller's "House Pour: Cellar & Bar" launched in Food & Drink on 2026-10-23. Run a USPTO search on the name before launch. |
 | Primary language | English (U.S.) |
 | Bundle ID | com.connorbyrne.housepour |
 | SKU | housepour-ios-001 |
@@ -26,7 +26,7 @@ plus the click-by-click steps. Pages are served from `/docs` via GitHub Pages.
 
 | Field | Value |
 | --- | --- |
-| Subtitle (30 max) | Specs, drills & house drinks |
+| Subtitle (30 max) | Learn your bar's specs, fast |
 | Category | Food & Drink (secondary: Education) |
 | Content rights | Does not contain, show, or access third-party content |
 | Age rating | Answer "Frequent/Intense" for **Alcohol, Tobacco, or Drug Use or References**; "None" for everything else. Result: 18+ |
@@ -41,15 +41,17 @@ plus the click-by-click steps. Pages are served from `/docs` via GitHub Pages.
 
 **Beta App Description**
 
-> House Pour is a pocket spec book for bartenders. Look up around 180 drinks fast and scale them to a shot, double, or batch; drill specs with spaced review, a speed drill, and a name-that-drink quiz; and develop your own house drinks from a classic ratio, through testing with tasting notes and photos, all the way onto your menu. Everything stays on your device. For adults of legal drinking age.
+> Barkeep's Bible is a pocket spec book for bartenders, built for learning your own bar's specs. Look up around 180 drinks fast and scale them to a shot, double, or batch; drill specs with spaced review, a speed drill, and a name-that-drink quiz; and develop your own house drinks from a classic ratio, through testing with tasting notes and photos, all the way onto your menu. Everything stays on your device. For adults of legal drinking age.
 
 **What to Test**
 
-> Thanks for testing House Pour! Please focus on:
+> Thanks for testing Barkeep's Bible! Please focus on:
 > 1. Lookup speed mid-shift — Search, one-tap scaling (Shot / 2× / Batch), Bar Mode, and Made it logging. Is anything slow or hard to hit with wet hands?
 > 2. Study drills — Spaced Review, Speed Drill, and Name That Drink. Do they feel fair and useful?
 > 3. Building house drinks — New Drink, the ingredient picker, the balance meter, the board and list, tasting notes, and photos.
-> 4. Bugs and anything confusing — especially the intro and your first few minutes.
+> 4. Spec packs: put a few drinks on the menu (or make "our spec" of a classic), share them from Settings, and open the file on another phone.
+> 5. Study Pro: purchases in TestFlight are free sandbox purchases. Try unlocking, then Restore Purchases.
+> 6. Bugs and anything confusing — especially the intro and your first few minutes.
 > Spot a spec that looks wrong? Screenshot it and send it with TestFlight feedback.
 
 | Field | Value |
@@ -112,3 +114,22 @@ plus the click-by-click steps. Pages are served from `/docs` via GitHub Pages.
 7. **TestFlight tab:** fill in **Test Information** (above).
 8. **External Testing → + → New Group** (e.g. "Bartenders"). Add the build, submit for **Beta App Review** (usually under a day), then turn on a **Public Link** or invite testers by email.
 9. **Every later build:** bump `CURRENT_PROJECT_VERSION` in `project.yml` (2, 3, …), run `xcodegen generate`, archive, and distribute.
+
+## In-App Purchase: Study Pro
+
+Create it before submitting a build that offers it (App Store Connect → the app → Monetization → In-App Purchases):
+
+| Field | Value |
+| --- | --- |
+| Type | Non-Consumable |
+| Reference name | Study Pro |
+| Product ID | `com.connorbyrne.housepour.studypro` (must match `ProStore.productID`) |
+| Price | $9.99 (tier) |
+| Display name | Study Pro |
+| Description | Drill every drink, unlimited house drinks, and share your menu as a spec pack. |
+| Review screenshot | The Study Pro sheet (Settings → Unlock Study Pro) |
+| Family Sharing | Off (matches `StudyPro.storekit`) |
+
+Add the purchase to the version's "In-App Purchases and Subscriptions" section when submitting, or App Review can't test it. A Restore Purchases button is in Settings and on the purchase sheet (required by guideline 3.1.1).
+
+The listing should lead with learning a bar's specs and the drills, not the deck size: free apps already offer 100–200 recipes.

@@ -44,7 +44,9 @@ targets:
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
         INFOPLIST_KEY_UISupportedInterfaceOrientations~ipad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
-        INFOPLIST_KEY_CFBundleDisplayName: "House Pour"
+        # Merged with the generated Info.plist: the spec-pack and backup file types.
+        INFOPLIST_FILE: Bartender101/Info.plist
+        INFOPLIST_KEY_CFBundleDisplayName: "Barkeep's Bible"
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.food-and-drink
         # No custom encryption — skips the export-compliance prompt on upload.
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
@@ -57,6 +59,9 @@ targets:
     platform: iOS
     sources:
       - path: Bartender101Tests
+      # The StoreKit config the purchase tests run against (SKTestSession).
+      - path: StudyPro.storekit
+        buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.connorbyrne.housepour.tests
@@ -71,6 +76,10 @@ schemes:
         Bartender101Tests: [test]
     run:
       config: Debug
+      # Local StoreKit testing for Study Pro in the simulator (no App Store
+      # Connect product needed). Remove for a TestFlight/App Store build's
+      # scheme if it gets in the way; archives don't use it.
+      storeKitConfiguration: StudyPro.storekit
     test:
       config: Debug
       targets:

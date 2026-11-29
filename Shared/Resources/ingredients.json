@@ -135,6 +135,14 @@
     ]
   },
   {
+    "id": "pussers-rum",
+    "name": "Pusser's rum",
+    "category": "spirits",
+    "aliases": [
+      "pussers"
+    ]
+  },
+  {
     "id": "rhum-agricole-blanc",
     "name": "Rhum agricole blanc",
     "category": "spirits",

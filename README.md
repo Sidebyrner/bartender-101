@@ -1,7 +1,22 @@
-# House Pour
+# Barkeep's Bible
 
-*Bartender's Book* — the app was called Bartender 101 during development; the
-Xcode project, target, and Swift types keep that internal name.
+The app was called Bartender 101 during development and House Pour for its
+first TestFlight; the Xcode project, target, Swift types and bundle ID
+(`com.connorbyrne.housepour`) keep those names. It became Barkeep's Bible after
+another "House Pour" app launched in the same App Store category.
+
+**Free and Study Pro.** Search, scaling, Bar Mode, the shift log, importing spec
+packs, backups, drills on 25 starter classics and up to 5 house drinks are free.
+Study Pro, a one-time in-app purchase (`com.connorbyrne.housepour.studypro`),
+unlocks drills on every drink, unlimited house drinks and exporting spec packs.
+The rules live in `Shared/Data/StudyAccess.swift`; `StudyPro.storekit` lets the
+purchase run in the simulator.
+
+**Spec packs.** A bar's menu as one `.barkeepspec` file: its house drinks plus
+"our spec" of any deck drink, which replaces the app's version everywhere (study
+history included) while it's on the menu. Managers share it; new hires open it
+free. **Backups** (`.barkeepbackup`) carry house drinks, study progress and the
+shift log to a new phone.
 
 A native iOS app for both halves of learning to bartend: looking a recipe up
 fast mid-shift — scaled to whatever size it needs to be — and memorizing

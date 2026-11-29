@@ -92,6 +92,12 @@ struct CustomDrink: Codable, Identifiable, Hashable {
     var tastings: [TastingNote]
     /// The deck drink this started as a riff on, if any.
     var basedOnDrinkID: String?
+    /// Set when this is the bar's own spec of a deck drink ("our spec"): on
+    /// the menu, it replaces that deck drink everywhere, under the deck
+    /// drink's id and name, so study history carries over.
+    var overridesDrinkID: String?
+    /// The spec pack this came from, when it was imported rather than made here.
+    var packName: String?
     let createdAt: Date
     var updatedAt: Date
 
@@ -113,6 +119,8 @@ struct CustomDrink: Codable, Identifiable, Hashable {
         labels: [String] = [],
         tastings: [TastingNote] = [],
         basedOnDrinkID: String? = nil,
+        overridesDrinkID: String? = nil,
+        packName: String? = nil,
         createdAt: Date = Date(),
         updatedAt: Date? = nil
     ) {
@@ -129,6 +137,8 @@ struct CustomDrink: Codable, Identifiable, Hashable {
         self.labels = labels
         self.tastings = tastings
         self.basedOnDrinkID = basedOnDrinkID
+        self.overridesDrinkID = overridesDrinkID
+        self.packName = packName
         self.createdAt = createdAt
         self.updatedAt = updatedAt ?? createdAt
     }
@@ -148,6 +158,31 @@ struct CustomDrink: Codable, Identifiable, Hashable {
     var displayName: String {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         return trimmed.isEmpty ? "Untitled drink" : trimmed
+    }
+
+    /// Whether this is a house spec of a deck drink rather than a drink of its own.
+    var isOverride: Bool { overridesDrinkID != nil }
+
+    /// Whether it counts toward the free tier's house-drink allowance: made
+    /// here, not imported from a spec pack.
+    var countsTowardFreeLimit: Bool { packName == nil }
+
+    /// The deck drink as this bar makes it: the deck's id, name, difficulty
+    /// and tags (plus `.house`), with this drink's spec.
+    func asOverride(of deck: Drink) -> Drink {
+        Drink(
+            id: deck.id,
+            name: deck.name,
+            family: family,
+            glass: glass,
+            ice: ice,
+            method: method,
+            difficulty: deck.difficulty,
+            tags: deck.tags.contains(.house) ? deck.tags : deck.tags + [.house],
+            ingredients: ingredients,
+            garnish: garnish,
+            notes: notes
+        )
     }
 
     func asDrink() -> Drink {
@@ -171,7 +206,9 @@ struct CustomDrink: Codable, Identifiable, Hashable {
     /// per-family oz band (that's a balance warning, not a blocker).
     func menuProblems(nameTaken: Bool) -> [String] {
         var problems: [String] = []
-        if name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+        if isOverride {
+            // Our spec keeps the deck drink's name; nothing to check.
+        } else if name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
             problems.append("Give it a name")
         } else if nameTaken {
             problems.append("Another drink already uses this name")
@@ -190,6 +227,9 @@ struct CustomDrink: Codable, Identifiable, Hashable {
         }
         if ingredients.contains(where: { $0.unit.expectsAmount && ($0.amountOz ?? 0) <= 0 }) {
             problems.append("Measured ingredients need an amount")
+        }
+        if let branded = BrandedNames.problem(name: name, ingredients: ingredients) {
+            problems.append(branded)
         }
         return problems
     }

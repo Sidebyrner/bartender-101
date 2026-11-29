@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		02211C318D7BFFD48E1D7338 /* FlashcardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38270255D2880658AB325258 /* FlashcardView.swift */; };
 		05F051211B32C44267808212 /* IntroView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B397DA70F4ED997EF2858137 /* IntroView.swift */; };
+		067E8E64C30A3C3FA2D192BC /* SpecPack.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7ECFC342FD49715B9B06C68 /* SpecPack.swift */; };
 		079127B310BBA95BF5718A16 /* Dilution.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CD373D9A78A4C4ABD184D4E /* Dilution.swift */; };
 		08EBCAC76E31DAD4FC0FDF02 /* HouseDrinkPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B35CE35B0BC1FCE2AF326A9 /* HouseDrinkPanel.swift */; };
 		0CDDD9FD8EBA7C4956497B78 /* ReviewStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CF71DD2DC6BE8A4BF92B5CA /* ReviewStore.swift */; };
@@ -31,8 +32,10 @@
 		4F12A0D4E553EC1488120BC7 /* DilutionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15E41083B20D89C2D9B0B948 /* DilutionTests.swift */; };
 		533787B4FCA9F7D32CDFE27C /* CatalogIngredient.swift in Sources */ = {isa = PBXBuildFile; fileRef = E70B923266215354B976362F /* CatalogIngredient.swift */; };
 		55DB23F29C9D106C33C027C2 /* GradeButtons.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACDED31F4A955176F57E6683 /* GradeButtons.swift */; };
+		561ABE419A9434251CEF24BB /* SpecPackImportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F50FD913936A9F32CA5273FF /* SpecPackImportView.swift */; };
 		573B1C024E13ED431759990A /* NewDrinkSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5C0784551EBFB7164A7BDD8 /* NewDrinkSheet.swift */; };
 		5D2110A7A854F766CEC3B865 /* IngredientCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FD6C8D6F32FAE2442C1A1C3 /* IngredientCatalog.swift */; };
+		5EB81A5B6D059FC50ECD94A4 /* ProStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB7CB571CD05049C4FF91975 /* ProStoreTests.swift */; };
 		63F235E74D6AAD5265B648AD /* DrinkDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96BDE24C4969F40640E24B6F /* DrinkDetailView.swift */; };
 		67B7E25CFB39AEFD763F604A /* ShiftLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = C68506C3C6D8B607B462ADAE /* ShiftLog.swift */; };
 		67EF331A7C9EAF3C93AEA04F /* DrinkBuilderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93DAABD273300EDC4E6966C2 /* DrinkBuilderView.swift */; };
@@ -41,19 +44,24 @@
 		6AB5A17DAD4DF421C4C4535F /* ShiftLogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 498A3DC9F8E1977EAFC3483D /* ShiftLogTests.swift */; };
 		6ABC589881322FADD67071CD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FBCA7358F38A77035D87A9B0 /* Assets.xcassets */; };
 		6C475AA59B4AD8BDB46B1C39 /* SpeedDrillView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E89CF2C685A93822D8326F3 /* SpeedDrillView.swift */; };
+		6CAF339214D1F38CCF2A9389 /* ProPaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0E4DAC01014E72D9A389600 /* ProPaywallView.swift */; };
 		6D017539CC309ACFEFF6350D /* IngredientChecks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A210A87F0E74388020AA71D /* IngredientChecks.swift */; };
 		70D30C133A1DA4AD5A27DFF8 /* PhotoStrip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 694AE0CE445B1F19479BB9EE /* PhotoStrip.swift */; };
 		74F03E942B37C1F46D0E748A /* DrinkLibraryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1168D4EDEDCE58825973D43 /* DrinkLibraryTests.swift */; };
+		79DE95B4162A6CDE113B54B9 /* BrandedNames.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99F146B825C09EB936E40A66 /* BrandedNames.swift */; };
 		7D40A6AA092538C006055EC5 /* drinks.json in Resources */ = {isa = PBXBuildFile; fileRef = D99AF9D91CB603E1A7B96699 /* drinks.json */; };
 		824CA98A2248B23B7198963F /* ScalePanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DBD1C42BE59B3CF655F310C /* ScalePanelView.swift */; };
 		8435122151834619EAB48A1A /* Scheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE5B637340F8AE2AA8CE5CF2 /* Scheduler.swift */; };
 		8859313A8F48C4B68D8166FD /* SchedulerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8999A5372FD39535CC2C90A /* SchedulerTests.swift */; };
 		9136C3DB5BFB7FEB9BC0AFC6 /* PhotoViewer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34FF376A0D73317BC56B1DCB /* PhotoViewer.swift */; };
 		92B55ED6DE7B35663CB03DD5 /* BuildSteps.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EBD55CAA3EE0F399F47D569 /* BuildSteps.swift */; };
+		989AC84EB925FAA45023EA27 /* BackupRestoreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35C3DC4F1C4A3251845EC032 /* BackupRestoreView.swift */; };
+		99B377491BE323660D581838 /* SpecPackTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3790BD88386544C288AAA262 /* SpecPackTests.swift */; };
 		9B303D818A2F716031B33062 /* CustomDrink.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA095233AAC41C18DFB15C6C /* CustomDrink.swift */; };
 		9C4550537B2ED1C66191D9CC /* IngredientPickerSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = C574763EEA8518B921D622E8 /* IngredientPickerSheet.swift */; };
 		9DA8007FB554596657B190A6 /* StatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88C16B70A22B83B5F0F59C60 /* StatsView.swift */; };
 		A033E31C6B0C9B7A986E1C15 /* IngredientCatalogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BDB378E9305D2EB17ABDF99 /* IngredientCatalogTests.swift */; };
+		A2A91FD0FCBD4FF189DB2911 /* ProStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55391FF5C328E6620AFF32BF /* ProStore.swift */; };
 		AB4CBC1CC934806136FCE5BC /* TestHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4ABB87DA42DFD783D0200037 /* TestHelpers.swift */; };
 		ABD49881418DD775A0831747 /* PourOrderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 604842ADBF13AF1CC7E1BF23 /* PourOrderTests.swift */; };
 		B228192A08F7D51C5160B856 /* DrinkBalance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7594787D428FF8A5915AEFDB /* DrinkBalance.swift */; };
@@ -61,6 +69,7 @@
 		B7453A9CD82EB34E4BD09AD2 /* ReverseQuizView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3F6354B71A3BDC6EE1EF52A /* ReverseQuizView.swift */; };
 		B979D99B1B77B8D98440D0B0 /* DrinkPhoto.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32C850D5E2F0534F9EA0A816 /* DrinkPhoto.swift */; };
 		BA6B9DE826DEC48F85E66CE4 /* PhotoStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9152B96F741F571CC7F3A26 /* PhotoStoreTests.swift */; };
+		BFB2BAC0960CEA946C3019A0 /* StudyAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1EC6919C316B59FA3601A11 /* StudyAccess.swift */; };
 		C3C2FADBDCA129732BB1CC28 /* FuzzyMatch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49E50AD02F1BE06E82C15DB1 /* FuzzyMatch.swift */; };
 		C3C882BC6D6A5AB73F63DFF8 /* BalanceMeterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4CC09DBFD97A18058A99465 /* BalanceMeterView.swift */; };
 		C7A3CAE86284356A5ADD99D9 /* PourOrder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44EFE69D524968692ACEC8FA /* PourOrder.swift */; };
@@ -68,10 +77,12 @@
 		D75B8416E8EA496152415598 /* DrinkTemplates.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C4CC18FC0B63B7CC0B540CF /* DrinkTemplates.swift */; };
 		D8F9BE6463B135C57F57D6E7 /* IngredientIndex.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6DCE9A2A94916C0C9F90286 /* IngredientIndex.swift */; };
 		DAA87D4B26EA0CEE7DE3EF87 /* DrinkLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7869999447CC0A65B53F2BD7 /* DrinkLibrary.swift */; };
+		DAA8C272ADF4A1395634D0E7 /* StudyPro.storekit in Resources */ = {isa = PBXBuildFile; fileRef = 6E268F95D14BF3DEC79B6C2A /* StudyPro.storekit */; };
 		DBC67A004C6ACD2AEA62974B /* CustomDrinkStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F022170E1243C6CEB246E790 /* CustomDrinkStore.swift */; };
 		E0101C1699F00B3712109B8F /* CameraPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62BDCDA5C19E63C9FE899D36 /* CameraPicker.swift */; };
 		E13D048B67A7E928D500CE07 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 478AE589A8132192D0F78D29 /* Theme.swift */; };
 		E327F31F8EC06AAA66562EE1 /* ShiftLogStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AAC77F68CD90F809290AABE /* ShiftLogStore.swift */; };
+		E3AE9B327F96A8EAC28D4789 /* AppBackup.swift in Sources */ = {isa = PBXBuildFile; fileRef = E02BF09FC967E5CAC2491DDA /* AppBackup.swift */; };
 		E3DCC66D3561F64A7A0B2836 /* Bartender101App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6116CA82D1862DEA4DA954C9 /* Bartender101App.swift */; };
 		E3FD4EAD0236ABEEE067F08C /* BuildBoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E3FCAFDB07490A07A95B296 /* BuildBoardView.swift */; };
 		E48D609991485E0BA706E7D5 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E84465784AE2064734EDB609 /* SettingsView.swift */; };
@@ -105,6 +116,8 @@
 		2DCF2ACDC8F11ABAD2F71C25 /* ShiftViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShiftViews.swift; sourceTree = "<group>"; };
 		32C850D5E2F0534F9EA0A816 /* DrinkPhoto.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DrinkPhoto.swift; sourceTree = "<group>"; };
 		34FF376A0D73317BC56B1DCB /* PhotoViewer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoViewer.swift; sourceTree = "<group>"; };
+		35C3DC4F1C4A3251845EC032 /* BackupRestoreView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackupRestoreView.swift; sourceTree = "<group>"; };
+		3790BD88386544C288AAA262 /* SpecPackTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpecPackTests.swift; sourceTree = "<group>"; };
 		38270255D2880658AB325258 /* FlashcardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlashcardView.swift; sourceTree = "<group>"; };
 		3AAC77F68CD90F809290AABE /* ShiftLogStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShiftLogStore.swift; sourceTree = "<group>"; };
 		44EFE69D524968692ACEC8FA /* PourOrder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PourOrder.swift; sourceTree = "<group>"; };
@@ -115,12 +128,14 @@
 		49E50AD02F1BE06E82C15DB1 /* FuzzyMatch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FuzzyMatch.swift; sourceTree = "<group>"; };
 		4ABB87DA42DFD783D0200037 /* TestHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestHelpers.swift; sourceTree = "<group>"; };
 		4C4CC18FC0B63B7CC0B540CF /* DrinkTemplates.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DrinkTemplates.swift; sourceTree = "<group>"; };
+		55391FF5C328E6620AFF32BF /* ProStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProStore.swift; sourceTree = "<group>"; };
 		604842ADBF13AF1CC7E1BF23 /* PourOrderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PourOrderTests.swift; sourceTree = "<group>"; };
 		6116CA82D1862DEA4DA954C9 /* Bartender101App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Bartender101App.swift; sourceTree = "<group>"; };
 		62BDCDA5C19E63C9FE899D36 /* CameraPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPicker.swift; sourceTree = "<group>"; };
 		67D95F5CFBF8D2A35D7F595A /* RecipeScaler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeScaler.swift; sourceTree = "<group>"; };
 		694AE0CE445B1F19479BB9EE /* PhotoStrip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoStrip.swift; sourceTree = "<group>"; };
 		6B35CE35B0BC1FCE2AF326A9 /* HouseDrinkPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HouseDrinkPanel.swift; sourceTree = "<group>"; };
+		6E268F95D14BF3DEC79B6C2A /* StudyPro.storekit */ = {isa = PBXFileReference; path = StudyPro.storekit; sourceTree = "<group>"; };
 		6FD6C8D6F32FAE2442C1A1C3 /* IngredientCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IngredientCatalog.swift; sourceTree = "<group>"; };
 		747850CCB67D8FC67C590FF3 /* BuildView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuildView.swift; sourceTree = "<group>"; };
 		7594787D428FF8A5915AEFDB /* DrinkBalance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DrinkBalance.swift; sourceTree = "<group>"; };
@@ -134,20 +149,26 @@
 		8BB4D5F989AA93798257CD59 /* ReviewState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewState.swift; sourceTree = "<group>"; };
 		8E3FCAFDB07490A07A95B296 /* BuildBoardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuildBoardView.swift; sourceTree = "<group>"; };
 		934D787FADD3E7C328236652 /* ingredients.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = ingredients.json; sourceTree = "<group>"; };
+		934FAD2196BE6873023853E8 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		93DAABD273300EDC4E6966C2 /* DrinkBuilderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DrinkBuilderView.swift; sourceTree = "<group>"; };
 		96BDE24C4969F40640E24B6F /* DrinkDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DrinkDetailView.swift; sourceTree = "<group>"; };
 		9926A380E8242553C2B55699 /* BuildStepsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuildStepsTests.swift; sourceTree = "<group>"; };
+		99F146B825C09EB936E40A66 /* BrandedNames.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrandedNames.swift; sourceTree = "<group>"; };
 		9AE6F281D81B12D3D6113C09 /* NewDrinkButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewDrinkButton.swift; sourceTree = "<group>"; };
 		9C0A4DF2E8D13C34C3FD79E9 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		9CD373D9A78A4C4ABD184D4E /* Dilution.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Dilution.swift; sourceTree = "<group>"; };
 		9CF71DD2DC6BE8A4BF92B5CA /* ReviewStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewStore.swift; sourceTree = "<group>"; };
 		9DBD1C42BE59B3CF655F310C /* ScalePanelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScalePanelView.swift; sourceTree = "<group>"; };
+		A7ECFC342FD49715B9B06C68 /* SpecPack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpecPack.swift; sourceTree = "<group>"; };
 		A9152B96F741F571CC7F3A26 /* PhotoStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoStoreTests.swift; sourceTree = "<group>"; };
 		ACDED31F4A955176F57E6683 /* GradeButtons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GradeButtons.swift; sourceTree = "<group>"; };
+		B0E4DAC01014E72D9A389600 /* ProPaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProPaywallView.swift; sourceTree = "<group>"; };
 		B1DAC411D613FAAFD88A77CF /* BuildListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuildListView.swift; sourceTree = "<group>"; };
 		B397DA70F4ED997EF2858137 /* IntroView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntroView.swift; sourceTree = "<group>"; };
+		BB7CB571CD05049C4FF91975 /* ProStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProStoreTests.swift; sourceTree = "<group>"; };
 		BF4CFCC3C3C5EE7712AD53FA /* Drink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Drink.swift; sourceTree = "<group>"; };
 		C1168D4EDEDCE58825973D43 /* DrinkLibraryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DrinkLibraryTests.swift; sourceTree = "<group>"; };
+		C1EC6919C316B59FA3601A11 /* StudyAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyAccess.swift; sourceTree = "<group>"; };
 		C3BE7C76468E87AEE7D17040 /* CustomDrinkStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomDrinkStoreTests.swift; sourceTree = "<group>"; };
 		C574763EEA8518B921D622E8 /* IngredientPickerSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IngredientPickerSheet.swift; sourceTree = "<group>"; };
 		C68506C3C6D8B607B462ADAE /* ShiftLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShiftLog.swift; sourceTree = "<group>"; };
@@ -158,6 +179,7 @@
 		D8999A5372FD39535CC2C90A /* SchedulerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SchedulerTests.swift; sourceTree = "<group>"; };
 		D99AF9D91CB603E1A7B96699 /* drinks.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = drinks.json; sourceTree = "<group>"; };
 		DA095233AAC41C18DFB15C6C /* CustomDrink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomDrink.swift; sourceTree = "<group>"; };
+		E02BF09FC967E5CAC2491DDA /* AppBackup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppBackup.swift; sourceTree = "<group>"; };
 		E3F6354B71A3BDC6EE1EF52A /* ReverseQuizView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReverseQuizView.swift; sourceTree = "<group>"; };
 		E6DCE9A2A94916C0C9F90286 /* IngredientIndex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IngredientIndex.swift; sourceTree = "<group>"; };
 		E70B923266215354B976362F /* CatalogIngredient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogIngredient.swift; sourceTree = "<group>"; };
@@ -165,6 +187,7 @@
 		EF1185CDF0341D6A026642BA /* RecipeScalerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeScalerTests.swift; sourceTree = "<group>"; };
 		F022170E1243C6CEB246E790 /* CustomDrinkStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomDrinkStore.swift; sourceTree = "<group>"; };
 		F4CC09DBFD97A18058A99465 /* BalanceMeterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BalanceMeterView.swift; sourceTree = "<group>"; };
+		F50FD913936A9F32CA5273FF /* SpecPackImportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpecPackImportView.swift; sourceTree = "<group>"; };
 		FBCA7358F38A77035D87A9B0 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		FE5B637340F8AE2AA8CE5CF2 /* Scheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Scheduler.swift; sourceTree = "<group>"; };
 		FF70A27BEA16E45F70F69462 /* ReviewSessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewSessionView.swift; sourceTree = "<group>"; };
@@ -174,6 +197,8 @@
 		0599C2C2330CE50478FF214B /* Data */ = {
 			isa = PBXGroup;
 			children = (
+				E02BF09FC967E5CAC2491DDA /* AppBackup.swift */,
+				99F146B825C09EB936E40A66 /* BrandedNames.swift */,
 				1EBD55CAA3EE0F399F47D569 /* BuildSteps.swift */,
 				F022170E1243C6CEB246E790 /* CustomDrinkStore.swift */,
 				9CD373D9A78A4C4ABD184D4E /* Dilution.swift */,
@@ -191,6 +216,8 @@
 				FE5B637340F8AE2AA8CE5CF2 /* Scheduler.swift */,
 				C68506C3C6D8B607B462ADAE /* ShiftLog.swift */,
 				3AAC77F68CD90F809290AABE /* ShiftLogStore.swift */,
+				A7ECFC342FD49715B9B06C68 /* SpecPack.swift */,
+				C1EC6919C316B59FA3601A11 /* StudyAccess.swift */,
 			);
 			path = Data;
 			sourceTree = "<group>";
@@ -208,9 +235,11 @@
 				863DFE8F2B7BF3CFBBFD407B /* MeasureTests.swift */,
 				A9152B96F741F571CC7F3A26 /* PhotoStoreTests.swift */,
 				604842ADBF13AF1CC7E1BF23 /* PourOrderTests.swift */,
+				BB7CB571CD05049C4FF91975 /* ProStoreTests.swift */,
 				EF1185CDF0341D6A026642BA /* RecipeScalerTests.swift */,
 				D8999A5372FD39535CC2C90A /* SchedulerTests.swift */,
 				498A3DC9F8E1977EAFC3483D /* ShiftLogTests.swift */,
+				3790BD88386544C288AAA262 /* SpecPackTests.swift */,
 				4ABB87DA42DFD783D0200037 /* TestHelpers.swift */,
 			);
 			path = Bartender101Tests;
@@ -290,6 +319,7 @@
 			children = (
 				FBCA7358F38A77035D87A9B0 /* Assets.xcassets */,
 				6116CA82D1862DEA4DA954C9 /* Bartender101App.swift */,
+				934FAD2196BE6873023853E8 /* Info.plist */,
 				9C0A4DF2E8D13C34C3FD79E9 /* PrivacyInfo.xcprivacy */,
 				F52A1219012F4A9DE604B958 /* Components */,
 				9F897032EA1906F26FEEB907 /* Features */,
@@ -310,11 +340,30 @@
 		7414DB76DD333CC382DB7A5A = {
 			isa = PBXGroup;
 			children = (
+				6E268F95D14BF3DEC79B6C2A /* StudyPro.storekit */,
 				6B78E52A0C60D2BDD67DBB77 /* Bartender101 */,
 				086AB8B8BE7FE1A0E3BE83D0 /* Bartender101Tests */,
 				4883620E8CE9356AD0DD3334 /* Shared */,
 				2C70782CF38CADA47FB1EBE6 /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		7EDCA4BC58EFC5FB7F144C46 /* Pro */ = {
+			isa = PBXGroup;
+			children = (
+				B0E4DAC01014E72D9A389600 /* ProPaywallView.swift */,
+				55391FF5C328E6620AFF32BF /* ProStore.swift */,
+			);
+			path = Pro;
+			sourceTree = "<group>";
+		};
+		827777AFB387BA85B055DFA4 /* SpecPacks */ = {
+			isa = PBXGroup;
+			children = (
+				35C3DC4F1C4A3251845EC032 /* BackupRestoreView.swift */,
+				F50FD913936A9F32CA5273FF /* SpecPackImportView.swift */,
+			);
+			path = SpecPacks;
 			sourceTree = "<group>";
 		};
 		8FF66AC682702367717CE454 /* Photos */ = {
@@ -335,8 +384,10 @@
 				71AB4673F63AD92564438223 /* DrinkDetail */,
 				ACA23985A9C667480C91C4C9 /* Intro */,
 				8FF66AC682702367717CE454 /* Photos */,
+				7EDCA4BC58EFC5FB7F144C46 /* Pro */,
 				C70D76B4DA93E47549CBB939 /* Search */,
 				ABE459DBF4482AC1A1387B57 /* Settings */,
+				827777AFB387BA85B055DFA4 /* SpecPacks */,
 				C5C3CE319C343024FFF0D6E2 /* Stats */,
 				5FFBF52371057B610E9039D1 /* Study */,
 			);
@@ -438,6 +489,7 @@
 			buildConfigurationList = C1E271C86580A738BDBB2D84 /* Build configuration list for PBXNativeTarget "Bartender101Tests" */;
 			buildPhases = (
 				0BF9D2E82BB0EC06909CB5C4 /* Sources */,
+				AC4CC12C696F6BD80F44651B /* Resources */,
 			);
 			buildRules = (
 			);
@@ -458,7 +510,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 1430;
+				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					200821E9148CE3DE8355099D = {
 						DevelopmentTeam = H9B7A5KQP3;
@@ -497,6 +549,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		AC4CC12C696F6BD80F44651B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DAA8C272ADF4A1395634D0E7 /* StudyPro.storekit in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -514,9 +574,11 @@
 				2240BE8CF512FB0A4092FFB4 /* MeasureTests.swift in Sources */,
 				BA6B9DE826DEC48F85E66CE4 /* PhotoStoreTests.swift in Sources */,
 				ABD49881418DD775A0831747 /* PourOrderTests.swift in Sources */,
+				5EB81A5B6D059FC50ECD94A4 /* ProStoreTests.swift in Sources */,
 				30764F518AB06BCA55A72A8D /* RecipeScalerTests.swift in Sources */,
 				8859313A8F48C4B68D8166FD /* SchedulerTests.swift in Sources */,
 				6AB5A17DAD4DF421C4C4535F /* ShiftLogTests.swift in Sources */,
+				99B377491BE323660D581838 /* SpecPackTests.swift in Sources */,
 				AB4CBC1CC934806136FCE5BC /* TestHelpers.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -525,9 +587,12 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				E3AE9B327F96A8EAC28D4789 /* AppBackup.swift in Sources */,
+				989AC84EB925FAA45023EA27 /* BackupRestoreView.swift in Sources */,
 				C3C882BC6D6A5AB73F63DFF8 /* BalanceMeterView.swift in Sources */,
 				6923FFCE65096F9EE891AB3C /* BarMode.swift in Sources */,
 				E3DCC66D3561F64A7A0B2836 /* Bartender101App.swift in Sources */,
+				79DE95B4162A6CDE113B54B9 /* BrandedNames.swift in Sources */,
 				E3FD4EAD0236ABEEE067F08C /* BuildBoardView.swift in Sources */,
 				0D79FF67999C52600291CD70 /* BuildListView.swift in Sources */,
 				92B55ED6DE7B35663CB03DD5 /* BuildSteps.swift in Sources */,
@@ -564,6 +629,8 @@
 				70D30C133A1DA4AD5A27DFF8 /* PhotoStrip.swift in Sources */,
 				9136C3DB5BFB7FEB9BC0AFC6 /* PhotoViewer.swift in Sources */,
 				C7A3CAE86284356A5ADD99D9 /* PourOrder.swift in Sources */,
+				6CAF339214D1F38CCF2A9389 /* ProPaywallView.swift in Sources */,
+				A2A91FD0FCBD4FF189DB2911 /* ProStore.swift in Sources */,
 				27EA54DC99FF8983FC170788 /* RecipeScaler.swift in Sources */,
 				B7453A9CD82EB34E4BD09AD2 /* ReverseQuizView.swift in Sources */,
 				40F514C97330A4AEF43D1F14 /* ReviewSessionView.swift in Sources */,
@@ -576,8 +643,11 @@
 				67B7E25CFB39AEFD763F604A /* ShiftLog.swift in Sources */,
 				E327F31F8EC06AAA66562EE1 /* ShiftLogStore.swift in Sources */,
 				0F319EA2812FFF29129EEB5E /* ShiftViews.swift in Sources */,
+				067E8E64C30A3C3FA2D192BC /* SpecPack.swift in Sources */,
+				561ABE419A9434251CEF24BB /* SpecPackImportView.swift in Sources */,
 				6C475AA59B4AD8BDB46B1C39 /* SpeedDrillView.swift in Sources */,
 				9DA8007FB554596657B190A6 /* StatsView.swift in Sources */,
+				BFB2BAC0960CEA946C3019A0 /* StudyAccess.swift in Sources */,
 				B43622722C3145C1A03E265D /* StudyHomeView.swift in Sources */,
 				E13D048B67A7E928D500CE07 /* Theme.swift in Sources */,
 			);
@@ -670,7 +740,8 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				DEVELOPMENT_TEAM = H9B7A5KQP3;
-				INFOPLIST_KEY_CFBundleDisplayName = "House Pour";
+				INFOPLIST_FILE = Bartender101/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Barkeep's Bible";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.food-and-drink";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Take photos of drinks you've made for your records.";
@@ -773,7 +844,8 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				DEVELOPMENT_TEAM = H9B7A5KQP3;
-				INFOPLIST_KEY_CFBundleDisplayName = "House Pour";
+				INFOPLIST_FILE = Bartender101/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Barkeep's Bible";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.food-and-drink";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Take photos of drinks you've made for your records.";

@@ -93,6 +93,12 @@ final class CustomDrinkStore: ObservableObject {
         persist()
     }
 
+    /// Replaces every house drink — restoring a backup.
+    func replaceAll(_ newDrinks: [CustomDrink]) {
+        drinks = newDrinks
+        persist()
+    }
+
     private func load() {
         guard let data = try? Data(contentsOf: fileURL) else { return }
         let decoder = JSONDecoder()

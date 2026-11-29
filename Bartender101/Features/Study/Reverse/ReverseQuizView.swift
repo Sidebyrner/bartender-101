@@ -8,6 +8,7 @@ import SwiftUI
 /// small typos still count.
 struct ReverseQuizView: View {
     @EnvironmentObject private var library: DrinkLibrary
+    @EnvironmentObject private var pro: ProStore
     @EnvironmentObject private var reviewStore: ReviewStore
     @AppStorage(SettingsKeys.measurementUnit) private var unitRaw = MeasurementUnit.oz.rawValue
     @Environment(\.dismiss) private var dismiss
@@ -52,7 +53,7 @@ struct ReverseQuizView: View {
 
     private func startIfNeeded() {
         guard deck.isEmpty else { return }
-        deck = Array(library.drinks.shuffled().prefix(roundCount))
+        deck = Array(StudyAccess.drillDrinks(from: library.drinks, isPro: pro.isPro).shuffled().prefix(roundCount))
         loadOptions()
     }
 

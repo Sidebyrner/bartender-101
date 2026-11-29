@@ -57,6 +57,12 @@ final class ReviewStore: ObservableObject {
         save()
     }
 
+    /// Replaces every card's history — restoring a backup.
+    func replaceAll(_ newStates: [String: ReviewState]) {
+        states = newStates
+        save()
+    }
+
     private func load() {
         guard let data = try? Data(contentsOf: fileURL) else { return }
         if let decoded = try? JSONDecoder().decode([String: ReviewState].self, from: data) {

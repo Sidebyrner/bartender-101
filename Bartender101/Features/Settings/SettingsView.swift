@@ -9,6 +9,7 @@ enum SettingsKeys {
     static let bartendingMode = "settings.bartendingMode"
     static let buildLayout = "settings.buildLayout"
     static let hasSeenIntro = "settings.hasSeenIntro"
+    static let specPackName = "settings.specPackName"
 }
 
 struct SettingsView: View {
@@ -30,6 +31,10 @@ struct SettingsView: View {
 
     var body: some View {
         Form {
+            ProSettingsSection()
+
+            SharingSettingsSections()
+
             Section {
                 Toggle("Bartending Mode", isOn: $barMode)
             } footer: {
@@ -101,12 +106,16 @@ struct SettingsView: View {
                 }
             }
 
-            Section("About") {
+            Section {
                 LabeledContent("Deck version", value: "1.0")
                 LabeledContent("Drinks in the deck", value: "\(library.drinks.count)")
                 LabeledContent("House drinks", value: "\(customDrinks.drinks.count)")
                 LabeledContent("Drink photos", value: "\(photoStore.photos.count)")
                 LabeledContent("Cards started", value: "\(reviewStore.states.count)")
+            } header: {
+                Text("About")
+            } footer: {
+                Text("The deck's specs are classic and modern cocktails as commonly made, written up for this app; recipes as such aren't owned by anyone. Brand-name drinks (a Painkiller, a Dark 'n' Stormy) pour the brand they're named for. Your bar's spec always wins: make it your spec from any recipe page.")
             }
         }
         .navigationTitle("Settings")

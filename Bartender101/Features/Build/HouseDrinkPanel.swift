@@ -44,7 +44,12 @@ struct HouseDrinkPanel: View {
                 .animation(Theme.spring, value: drink.stage)
                 .accessibilityLabel("Stage: \(drink.stage.displayName)")
 
-                if let basedOn = drink.basedOnDrinkID.flatMap(library.drink(id:)) {
+                if drink.isOverride {
+                    Text("Our spec of the \(drink.name)")
+                        .font(metrics.isOn ? .body : .caption)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                } else if let basedOn = drink.basedOnDrinkID.flatMap(library.drink(id:)) {
                     Text("Riff on the \(basedOn.name)")
                         .font(metrics.isOn ? .body : .caption)
                         .foregroundStyle(.secondary)

@@ -13,6 +13,8 @@ import UIKit
 /// card. The screen stays awake while this page is open.
 struct DrinkDetailView: View {
     let drink: Drink
+    @EnvironmentObject private var library: DrinkLibrary
+    @EnvironmentObject private var pro: ProStore
     @EnvironmentObject private var shiftLog: ShiftLogStore
     @EnvironmentObject private var customDrinks: CustomDrinkStore
     @EnvironmentObject private var photoStore: PhotoStore
@@ -26,6 +28,8 @@ struct DrinkDetailView: View {
     /// drink (or a copy of it) being edited.
     @State private var builderDrink: BuilderTarget?
     @State private var showDeleteConfirm = false
+    @State private var showRevertConfirm = false
+    @State private var paywall: PaywallReason?
     /// The entry just logged, while Undo is still offered.
     @State private var lastLogged: MadeDrink?
     @State private var undoTimeout: Task<Void, Never>?
@@ -40,8 +44,30 @@ struct DrinkDetailView: View {
     /// store so edits and stage moves show up without leaving the page.
     private var house: CustomDrink? { customDrinks.drink(id: drink.id) }
 
-    /// What the page renders: the latest house spec, or the deck drink.
-    private var spec: Drink { house?.asDrink() ?? drink }
+    /// The bar's own spec of this deck drink, if one has been made.
+    private var ourSpec: CustomDrink? {
+        guard house == nil else { return nil }
+        return customDrinks.drinks.filter { $0.overridesDrinkID == drink.id }.max { $0.updatedAt < $1.updatedAt }
+    }
+
+    /// What the page renders: the latest house spec (as the deck drink, when
+    /// it's our spec of one), or the deck drink as currently served.
+    private var spec: Drink {
+        if let house {
+            if let target = house.overridesDrinkID, let original = library.deckSpec(id: target) {
+                return house.asOverride(of: original)
+            }
+            return house.asDrink()
+        }
+        return library.drink(id: drink.id) ?? drink
+    }
+
+    private var canCreate: Bool { StudyAccess.canCreateHouseDrink(existing: customDrinks.drinks, isPro: pro.isPro) }
+
+    /// Opens the builder on a new drink, or the paywall at the free limit.
+    private func startNew(_ make: @autoclosure () -> CustomDrink) {
+        if canCreate { builderDrink = BuilderTarget(drink: make(), isNew: true) } else { paywall = .houseDrinks }
+    }
 
     private var unit: MeasurementUnit { MeasurementUnit(rawValue: unitRaw) ?? .oz }
     private var metrics: BarMetrics { BarMetrics(isOn: barMode) }
@@ -69,6 +95,9 @@ struct DrinkDetailView: View {
                 header
                 if let house {
                     HouseDrinkPanel(drink: house, metrics: metrics)
+                }
+                if house == nil, library.houseSpecIDs.contains(drink.id), let original = library.deckSpec(id: drink.id) {
+                    OurSpecNote(original: original)
                 }
                 glassAndIce
 
@@ -168,12 +197,16 @@ struct DrinkDetailView: View {
                         } label: {
                             Label("Edit", systemImage: "pencil")
                         }
-                        Button {
-                            if let copy = customDrinks.duplicate(id: house.id) {
-                                builderDrink = BuilderTarget(drink: copy, isNew: false)
+                        if !house.isOverride {
+                            Button {
+                                if canCreate, let copy = customDrinks.duplicate(id: house.id) {
+                                    builderDrink = BuilderTarget(drink: copy, isNew: false)
+                                } else if !canCreate {
+                                    paywall = .houseDrinks
+                                }
+                            } label: {
+                                Label("Duplicate as New Version", systemImage: "plus.square.on.square")
                             }
-                        } label: {
-                            Label("Duplicate as New Version", systemImage: "plus.square.on.square")
                         }
                         Button(role: .destructive) {
                             showDeleteConfirm = true
@@ -184,10 +217,32 @@ struct DrinkDetailView: View {
                         Label("House drink", systemImage: "ellipsis.circle")
                     }
                 } else {
-                    Button {
-                        builderDrink = BuilderTarget(drink: DrinkTemplates.riff(on: drink), isNew: true)
+                    Menu {
+                        if let ourSpec {
+                            Button {
+                                builderDrink = BuilderTarget(drink: ourSpec, isNew: false)
+                            } label: {
+                                Label("Edit Our Spec", systemImage: "pencil")
+                            }
+                            Button(role: .destructive) {
+                                showRevertConfirm = true
+                            } label: {
+                                Label("Back to the App's Spec", systemImage: "arrow.uturn.backward")
+                            }
+                        } else if library.isDeckDrink(id: drink.id) {
+                            Button {
+                                startNew(DrinkTemplates.ourSpec(of: drink))
+                            } label: {
+                                Label("Make This Our Spec", systemImage: "checkmark.seal")
+                            }
+                        }
+                        Button {
+                            startNew(DrinkTemplates.riff(on: drink))
+                        } label: {
+                            Label("Riff on This", systemImage: "arrow.triangle.branch")
+                        }
                     } label: {
-                        Label("Riff on This", systemImage: "arrow.triangle.branch")
+                        Label("Spec options", systemImage: "ellipsis.circle")
                     }
                 }
             }
@@ -196,6 +251,15 @@ struct DrinkDetailView: View {
             NavigationStack {
                 DrinkBuilderView(drink: target.drink, isNew: target.isNew) {}
             }
+        }
+        .sheet(item: $paywall) { reason in ProPaywallView(reason: reason) }
+        .confirmationDialog("Go back to the app's spec?", isPresented: $showRevertConfirm, titleVisibility: .visible) {
+            Button("Remove Our Spec", role: .destructive) {
+                if let ourSpec { customDrinks.delete(id: ourSpec.id) }
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("Your bar's version of the \(drink.name) is deleted, and the app's spec comes back everywhere, drills included.")
         }
         .confirmationDialog("Delete \(spec.name)?", isPresented: $showDeleteConfirm, titleVisibility: .visible) {
             Button("Delete House Drink", role: .destructive) {
@@ -380,5 +444,37 @@ private struct SpecTile: View {
         .padding(metrics.isOn ? 16 : 12)
         .cardSurface(cornerRadius: 14)
         .accessibilityElement(children: .combine)
+    }
+}
+
+/// Shown on a deck drink served as the bar's own spec: says so, and keeps the
+/// app's original one a tap away for comparison.
+private struct OurSpecNote: View {
+    let original: Drink
+    @State private var expanded = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Label("Your bar's spec", systemImage: "checkmark.seal.fill")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(Color.accentColor)
+            DisclosureGroup("The app's spec", isExpanded: $expanded) {
+                VStack(alignment: .leading, spacing: 4) {
+                    ForEach(original.ingredients) { ingredient in
+                        Text(ingredient.name + (ingredient.amountOz.map { " · " + Measure.label(oz: $0, unit: .oz) } ?? ""))
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                    if !original.garnish.isEmpty {
+                        Text("Garnish: " + original.garnish).font(.subheadline).foregroundStyle(.secondary)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.top, 4)
+            }
+            .font(.subheadline)
+        }
+        .padding(14)
+        .cardSurface(cornerRadius: 16, elevated: false)
     }
 }

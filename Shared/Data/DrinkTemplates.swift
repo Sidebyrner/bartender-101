@@ -103,6 +103,25 @@ enum DrinkTemplates {
 
     /// A copy of a deck (or house) drink to change, remembering where it came
     /// from.
+    /// The bar's own spec of a deck drink: starts as the deck's spec, goes
+    /// straight on the menu (so it replaces the deck version), and keeps the
+    /// deck drink's name.
+    static func ourSpec(of drink: Drink) -> CustomDrink {
+        CustomDrink(
+            name: drink.name,
+            family: drink.family,
+            glass: drink.glass,
+            ice: drink.ice,
+            method: drink.method,
+            ingredients: drink.ingredients,
+            garnish: drink.garnish,
+            notes: drink.notes,
+            stage: .onMenu,
+            basedOnDrinkID: drink.id,
+            overridesDrinkID: drink.id
+        )
+    }
+
     static func riff(on drink: Drink) -> CustomDrink {
         CustomDrink(
             name: "",

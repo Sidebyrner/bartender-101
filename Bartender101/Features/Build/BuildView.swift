@@ -21,6 +21,8 @@ enum BuildLayout: String, CaseIterable, Identifiable {
 struct BuildView: View {
     @EnvironmentObject private var library: DrinkLibrary
     @EnvironmentObject private var customDrinks: CustomDrinkStore
+    @EnvironmentObject private var pro: ProStore
+    @State private var paywall: PaywallReason?
     @AppStorage(SettingsKeys.buildLayout) private var layoutRaw = BuildLayout.board.rawValue
 
     @State private var showNewDrink = false
@@ -41,10 +43,20 @@ struct BuildView: View {
     private var actions: BuildActions {
         BuildActions(
             move: attemptMove,
-            duplicate: { id in withAnimation(Theme.spring) { _ = customDrinks.duplicate(id: id) } },
+            duplicate: { id in
+                guard canCreate else { paywall = .houseDrinks; return }
+                withAnimation(Theme.spring) { _ = customDrinks.duplicate(id: id) }
+            },
             requestDelete: { pendingDelete = $0 },
-            newDrink: { showNewDrink = true }
+            newDrink: startNewDrink
         )
+    }
+
+    private var canCreate: Bool { StudyAccess.canCreateHouseDrink(existing: customDrinks.drinks, isPro: pro.isPro) }
+
+    /// The New Drink button: the builder, or Study Pro at the free limit.
+    private func startNewDrink() {
+        if canCreate { showNewDrink = true } else { paywall = .houseDrinks }
     }
 
     var body: some View {
@@ -65,7 +77,7 @@ struct BuildView: View {
         .animation(Theme.spring, value: layoutRaw)
         .overlay(alignment: .bottomTrailing) {
             if !customDrinks.drinks.isEmpty {
-                NewDrinkButton(collapsed: buttonCollapsed, emphasize: false) { showNewDrink = true }
+                NewDrinkButton(collapsed: buttonCollapsed, emphasize: false) { startNewDrink() }
                     .padding(.trailing, 20)
                     .padding(.bottom, 16)
                     .transition(.scale.combined(with: .opacity))
@@ -76,6 +88,7 @@ struct BuildView: View {
         .sensoryFeedback(.impact(weight: .medium), trigger: moves)
         .sensoryFeedback(.selection, trigger: layoutRaw)
         .navigationTitle("Build")
+        .sheet(item: $paywall) { reason in ProPaywallView(reason: reason) }
         .toolbar {
             if !customDrinks.drinks.isEmpty {
                 ToolbarItem(placement: .topBarTrailing) {

@@ -173,7 +173,7 @@ private struct WelcomePage: View {
             .accessibilityHidden(true)
 
             VStack(spacing: 12) {
-                Text("House Pour")
+                Text("Barkeep's Bible")
                     .font(.system(size: 44, weight: .bold, design: .serif))
                 Text("Look it up. Learn it cold.\nInvent your own.")
                     .font(.title3)

@@ -50,14 +50,39 @@ final class DrinkLibrary: ObservableObject {
     }
 
     private func rebuildIndex() {
-        let onMenu = customDrinks.filter { $0.stage == .onMenu }.map { $0.asDrink() }
-        drinks = deck + onMenu
-        byID = Dictionary(deck.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
-        for custom in customDrinks {
-            byID[custom.id] = custom.asDrink()
+        let deckByID = Dictionary(deck.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        let onMenu = customDrinks.filter { $0.stage == .onMenu }
+        // Our specs on the menu replace their deck drink in place (newest wins).
+        var overrides: [String: CustomDrink] = [:]
+        for custom in onMenu {
+            guard let target = custom.overridesDrinkID, deckByID[target] != nil else { continue }
+            if let current = overrides[target], current.updatedAt >= custom.updatedAt { continue }
+            overrides[target] = custom
         }
+        let deckAsServed = deck.map { drink in overrides[drink.id].map { $0.asOverride(of: drink) } ?? drink }
+        let houseOnMenu = onMenu.filter { !$0.isOverride }.map { $0.asDrink() }
+        drinks = deckAsServed + houseOnMenu
+        byID = Dictionary(deckAsServed.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        for custom in customDrinks {
+            // A house drink (or an our-spec draft) still opens under its own id.
+            if let target = custom.overridesDrinkID, let original = deckByID[target] {
+                byID[custom.id] = custom.asOverride(of: original)
+            } else {
+                byID[custom.id] = custom.asDrink()
+            }
+        }
+        houseSpecIDs = Set(overrides.keys)
         byFamily = Dictionary(grouping: drinks, by: \.family)
     }
+
+    /// Deck drinks currently served as the bar's own spec.
+    @Published private(set) var houseSpecIDs: Set<String> = []
+
+    /// The deck's original spec for `id`, even when the bar's spec replaces it.
+    func deckSpec(id: String) -> Drink? { deck.first { $0.id == id } }
+
+    /// Whether `id` is a deck drink (not a house drink).
+    func isDeckDrink(id: String) -> Bool { deck.contains { $0.id == id } }
 
     /// Whether `name` is already used by a deck drink or another house drink
     /// (case-insensitive), ignoring the house drink with id `excluding`.

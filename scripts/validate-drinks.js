@@ -139,6 +139,23 @@ for (const ing of catalog) {
   }
 }
 
+// Drink names that are trademarks of a spirits brand, and the brand the spec
+// must use. The owners enforce these (Pusser's has sued over a Painkiller made
+// with other rum), so a deck drink or a house drink under these names has to
+// pour the brand.
+const BRANDED_NAMES = {
+  "painkiller": "Pusser's",
+  "dark 'n' stormy": "Gosling's",
+  "dark and stormy": "Gosling's",
+};
+
+for (const d of drinks) {
+  const brand = BRANDED_NAMES[(d.name || "").toLowerCase()];
+  if (brand && !(d.ingredients || []).some((i) => (i.name || "").includes(brand))) {
+    fail(`[${d.id}] "${d.name}" is a trademark of ${brand}; the spec must pour ${brand}`);
+  }
+}
+
 for (const d of drinks) {
   for (const ing of d.ingredients || []) {
     if (ing.name && !catalogKeys.has(normalize(ing.name))) {

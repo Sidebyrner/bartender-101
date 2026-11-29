@@ -6,6 +6,7 @@ import SwiftUI
 /// stick with the least total study time.
 struct ReviewSessionView: View {
     @EnvironmentObject private var library: DrinkLibrary
+    @EnvironmentObject private var pro: ProStore
     @EnvironmentObject private var reviewStore: ReviewStore
     @AppStorage(SettingsKeys.measurementUnit) private var unitRaw = MeasurementUnit.oz.rawValue
     @Environment(\.dismiss) private var dismiss
@@ -33,7 +34,7 @@ struct ReviewSessionView: View {
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
             if queue.isEmpty {
-                queue = reviewStore.dueDrinks(from: library.drinks)
+                queue = reviewStore.dueDrinks(from: StudyAccess.drillDrinks(from: library.drinks, isPro: pro.isPro))
             }
         }
     }

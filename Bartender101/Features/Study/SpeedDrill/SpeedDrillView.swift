@@ -8,6 +8,7 @@ import SwiftUI
 /// enough to keep a ticket moving, not just eventually getting there.
 struct SpeedDrillView: View {
     @EnvironmentObject private var library: DrinkLibrary
+    @EnvironmentObject private var pro: ProStore
     @EnvironmentObject private var reviewStore: ReviewStore
     @AppStorage(SettingsKeys.speedDrillSeconds) private var totalSeconds = 5
     @Environment(\.dismiss) private var dismiss
@@ -47,7 +48,7 @@ struct SpeedDrillView: View {
 
     private func startIfNeeded() {
         guard deck.isEmpty else { return }
-        deck = Array(library.drinks.shuffled().prefix(roundCount))
+        deck = Array(StudyAccess.drillDrinks(from: library.drinks, isPro: pro.isPro).shuffled().prefix(roundCount))
         remaining = Double(totalSeconds)
         loadOptions()
     }

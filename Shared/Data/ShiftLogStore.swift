@@ -57,6 +57,12 @@ final class ShiftLogStore: ObservableObject {
         save()
     }
 
+    /// Replaces the whole log — restoring a backup.
+    func replaceAll(_ newEntries: [MadeDrink]) {
+        entries = newEntries
+        save()
+    }
+
     private func load() {
         guard let data = try? Data(contentsOf: fileURL) else { return }
         let decoder = JSONDecoder()

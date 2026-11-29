@@ -8,6 +8,7 @@ struct Bartender101App: App {
     @StateObject private var customDrinks = CustomDrinkStore()
     @StateObject private var ingredientCatalog = IngredientCatalog()
     @StateObject private var photoStore = PhotoStore()
+    @StateObject private var pro = ProStore()
 
     var body: some Scene {
         WindowGroup {
@@ -18,6 +19,7 @@ struct Bartender101App: App {
                 .environmentObject(customDrinks)
                 .environmentObject(ingredientCatalog)
                 .environmentObject(photoStore)
+                .environmentObject(pro)
                 // House drinks On the Menu join the deck everywhere, and the
                 // ingredient picker learns usual pours from the whole deck.
                 .onAppear {
@@ -40,6 +42,20 @@ struct Bartender101App: App {
 /// repeatedly: search, study, building house drinks, your stats, and settings.
 struct RootTabView: View {
     @AppStorage(SettingsKeys.hasSeenIntro) private var hasSeenIntro = false
+    /// A spec pack or backup opened from outside the app, waiting to be shown.
+    @State private var incoming: IncomingSheet?
+    @State private var incomingError: String?
+
+    private enum IncomingSheet: Identifiable {
+        case pack(SpecPack)
+        case backup(AppBackup)
+        var id: String {
+            switch self {
+            case .pack(let p): return "pack-\(p.name)-\(p.createdAt.timeIntervalSince1970)"
+            case .backup(let b): return "backup-\(b.createdAt.timeIntervalSince1970)"
+            }
+        }
+    }
 
     var body: some View {
         TabView {
@@ -61,6 +77,25 @@ struct RootTabView: View {
         // First launch (or "Show intro again" in Settings).
         .fullScreenCover(isPresented: Binding(get: { !hasSeenIntro }, set: { if !$0 { hasSeenIntro = true } })) {
             IntroView { hasSeenIntro = true }
+        }
+        // A spec pack or backup opened from Messages, Mail, Files or AirDrop.
+        .onOpenURL { url in
+            switch IncomingFile.read(url) {
+            case .specPack(let pack): incoming = .pack(pack)
+            case .backup(let backup): incoming = .backup(backup)
+            case .failed(let message): incomingError = message
+            }
+        }
+        .sheet(item: $incoming) { sheet in
+            switch sheet {
+            case .pack(let pack): SpecPackImportView(pack: pack)
+            case .backup(let backup): BackupRestoreView(backup: backup)
+            }
+        }
+        .alert("Couldn't open that file", isPresented: Binding(get: { incomingError != nil }, set: { if !$0 { incomingError = nil } })) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(incomingError ?? "")
         }
     }
 }
