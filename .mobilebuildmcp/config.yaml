@@ -1,0 +1,8 @@
+schemaVersion: 1
+enabledWorkflows: [simulator, ui-automation, debugging, logging]
+sentryDisabled: true
+sessionDefaults:
+  projectPath: ./Bartender101.xcodeproj
+  scheme: Bartender101
+  platform: iOS
+  useLatestOS: true
