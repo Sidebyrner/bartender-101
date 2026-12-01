@@ -128,7 +128,7 @@ struct SettingsView: View {
                     Label("Support", systemImage: "questionmark.circle")
                 }
             } footer: {
-                Text("House Pour collects nothing and sends nothing anywhere. Everything you make stays on this device.")
+                Text("Barkeep's Bible collects nothing and sends nothing anywhere. Everything you make stays on this device unless you export a backup.")
             }
         }
         // Hold the rows to a readable column on iPad, but let the grouped
